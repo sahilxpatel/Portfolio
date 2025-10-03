@@ -6,13 +6,29 @@ import Hero from "./components/Hero";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Experience from "./components/Experience";
-import { motion } from "framer-motion";
+// import Achievements from "./components/Achievements"; // Commented out - keeping for future use
+import ContactForm from "./components/ContactForm";
+import ScrollToTop from "./components/ScrollToTop";
+import LoadingScreen from "./components/LoadingScreen";
+import ParticlesBackground from "./components/ParticlesBackground";
+import { motion, AnimatePresence } from "framer-motion";
 
 const App = () => {
+  const [loading, setLoading] = React.useState(true);
+
   return (
-    <div className="text-light font-sans min-h-screen relative overflow-hidden bg-gradient-to-br from-dark via-secondary to-dark">
+    <>
+      <AnimatePresence>
+        {loading && <LoadingScreen onLoadComplete={() => setLoading(false)} />}
+      </AnimatePresence>
+      
+      {!loading && (
+        <div className="text-light font-sans min-h-screen relative overflow-hidden bg-gradient-to-br from-dark via-secondary to-dark">
       {/* Background Animation */}
       <div className="absolute inset-0 -z-10 overflow-hidden">
+        {/* Particles Background */}
+        <ParticlesBackground />
+        
         {/* Dynamic Light Gradient */}
         <motion.div
           className="absolute w-[600px] h-[600px] bg-gradient-to-r from-primary to-secondary opacity-30 blur-3xl"
@@ -95,9 +111,36 @@ const App = () => {
         >
           <Experience />
         </motion.div>
+        {/* Achievements Section - Commented out but data preserved in Achievements.jsx */}
+        {/* <motion.div
+          initial={{ opacity: 0, y: 50 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1 }}
+          viewport={{ once: true }}
+        >
+          <Achievements />
+        </motion.div> */}
+        <motion.div
+          initial={{ opacity: 0, y: 50 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1 }}
+          viewport={{ once: true }}
+        >
+          <div id="contact" className="py-20 px-6 sm:px-12 md:px-20 lg:px-36">
+            <div className="max-w-2xl mx-auto">
+              <h2 className="text-2xl sm:text-3xl font-bold text-primary mb-8 text-center">
+                Get In Touch
+              </h2>
+              <ContactForm />
+            </div>
+          </div>
+        </motion.div>
       </main>
       <Footer />
+      <ScrollToTop />
     </div>
+      )}
+    </>
   );
 };
 

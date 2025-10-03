@@ -24,7 +24,7 @@ const Footer = () => {
           </h2>
           <div className="flex space-x-8">
             <a
-              href="https://www.linkedin.com/in/priyanshu003"
+              href="www.linkedin.com/in/sahil-ajani-b2625a24b"
               target="_blank"
               rel="noopener noreferrer"
               className="text-primary text-3xl hover:text-primary transition-colors duration-300"
@@ -33,7 +33,7 @@ const Footer = () => {
               <FaLinkedin className="hover:shadow-glow transition-colors duration-300" />
             </a>
             <a
-              href="https://github.com/devopriyanshu"
+              href="https://github.com/sahilxpatel"
               target="_blank"
               rel="noopener noreferrer"
               className="text-primary text-3xl hover:text-primary transition-colors duration-300"
@@ -51,14 +51,14 @@ const Footer = () => {
               <FaInstagram className="hover:shadow-glow transition-shadow duration-300" />
             </a> */}
             <a
-              href="mailto:priyanshupatel1902@gmail.com"
+              href="mailto:sahilajani04@gmail.com"
               className="text-primary text-3xl hover:text-primary transition-colors duration-300"
               aria-label="Email"
             >
               <FaEnvelope className="hover:shadow-glow transition-shadow duration-300" />
             </a>
             <a
-              href="tel:+917909862919"
+              href="tel:+918733954190"
               className="text-primary text-3xl hover:text-primary transition-colors duration-300"
               aria-label="Phone"
             >
@@ -84,7 +84,7 @@ const Footer = () => {
                   href="mailto:anjalirajpoot1603@gmail.com"
                   className="hover:text-secondary transition-colors duration-300 text-lg"
                 >
-                  priyanshupatel1902@gmail.com
+                  sahilajani04@gmail.com
                 </a>
               </li>
               <li className="flex items-center">
@@ -93,12 +93,12 @@ const Footer = () => {
                   href="tel:+917879667031"
                   className="hover:text-secondary transition-colors duration-300 text-lg"
                 >
-                  +91 7909862919
+                  +91 8733954190
                 </a>
               </li>
               <li className="flex items-center">
                 <FaMapMarkerAlt className="text-primary text-xl mr-4" />
-                <span className="text-lg">Bhopal, MP, India</span>
+                <span className="text-lg">Rajkot , Gujarat, India</span>
               </li>
             </ul>
           </div>
@@ -121,8 +121,7 @@ const Footer = () => {
         {/* Footer Bottom */}
         <div className="mt-12 border-t border-secondary pt-6 animate-fadeIn">
           <p className="text-center text-light text-sm">
-            &copy; {new Date().getFullYear()} Priyanshu Patel. All rights
-            reserved.
+            &copy; {new Date().getFullYear()} Sahil Ajani. All rights reserved.
           </p>
         </div>
       </div>

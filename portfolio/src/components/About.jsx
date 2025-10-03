@@ -1,76 +1,124 @@
 import React from "react";
 import { motion } from "framer-motion";
-import profileImg from "../assets/images/profile2.png";
+import profileImg from "../assets/images/profile.jpg";
+import { FaCode, FaLaptopCode, FaDatabase, FaServer } from "react-icons/fa";
 
 const About = () => {
+  const aboutItems = [
+    {
+      icon: <FaLaptopCode className="text-primary text-3xl" />,
+      title: "Frontend Development",
+      description: "Creating responsive, intuitive user interfaces using React.js, Next.js, and modern CSS frameworks."
+    },
+    {
+      icon: <FaServer className="text-primary text-3xl" />,
+      title: "Backend Development",
+      description: "Building robust server-side applications with Node.js, Express, and RESTful API architecture."
+    },
+    {
+      icon: <FaDatabase className="text-primary text-3xl" />,
+      title: "Database Management",
+      description: "Designing and optimizing database schemas using MongoDB and SQL."
+    },
+    {
+      icon: <FaCode className="text-primary text-3xl" />,
+      title: "Problem Solving",
+      description: "Applying algorithms and data structures to solve complex problems efficiently."
+    }
+  ];
+
   return (
     <motion.section
       id="about"
-      className="px-6 sm:px-12 md:px-20 lg:px-36 sm:mt-5"
+      className="px-6 sm:px-12 md:px-20 lg:px-36 py-16 sm:mt-5"
       initial={{ opacity: 0, y: 50 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 1 }}
       viewport={{ once: true }}
     >
-      <motion.div
-        className="flex flex-col md:flex-row items-center md:items-start text-light p-6 bg-secondary rounded-lg shadow-lg mt-10"
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 1.2 }}
+      <motion.h2 
+        className="text-2xl sm:text-3xl font-bold text-primary mb-12 text-center"
+        initial={{ opacity: 0, y: -20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
         viewport={{ once: true }}
       >
-        {/* Image Section */}
-        {/* <motion.div
-                    className="flex justify-center md:justify-start mb-8 md:mb-0 md:mr-16"
-                    initial={{ opacity: 0, x: -50 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 1 }}
-                    viewport={{ once: true }}>
-                    <div className="relative w-40 h-40 sm:w-52 sm:h-52 md:w-64 md:h-64 lg:w-80 lg:h-80 rounded-lg shadow-lg">
-                        <img
-                            src={profileImg}
-                            alt="Anjali Paderiya"
-                            className="w-full h-full rounded-lg object-cover border-4 border-primary shadow-md"
-                        />
-                        <div className="absolute top-0 left-0 w-full h-full border-4 border-primary rounded-lg opacity-50 blur-md animate-pulse"></div>
-                    </div>
-                </motion.div> */}
+        About Me
+      </motion.h2>
 
-        {/* Text Section */}
+      <div className="flex flex-col lg:flex-row gap-12">
+        {/* Bio Section */}
         <motion.div
-          className="text-center md:text-left"
-          initial={{ opacity: 0, x: 50 }}
+          className="lg:w-1/2 text-light p-6 bg-secondary rounded-lg shadow-lg"
+          initial={{ opacity: 0, x: -50 }}
           whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1 }}
+          transition={{ duration: 0.8 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-2xl sm:text-3xl font-bold text-primary mb-4 mt-3">
-            About Me
-          </h2>
-          <p className="text-sm sm:text-xl leading-relaxed mt-4 text-light">
-            <span className="block md:hidden">
-              Passionate full stack developer focused on building high-quality,
-              responsive web platforms with clean UIs and reliable APIs.
-              Experienced in building healthcare and e-commerce solutions that
-              deliver performance and user trust.
-            </span>
-            <span className="hidden md:block">
-              I’m Priyanshu Patel, a software developer pursuing B.Tech in
-              Computer Science at VIT Bhopal. I specialize in building
-              end-to-end web applications with modern frontend frameworks,
-              robust backend architectures, and secure APIs. My experience
-              includes developing production-ready platforms in healthcare and
-              e-commerce, where performance, security, and user experience are
-              key. I work extensively with technologies like React, Node.js,
-              Express, PostgreSQL, and TypeScript to deliver maintainable and
-              scalable solutions. I’m a strong believer in writing clean,
-              modular code, contributing to team projects, and continuously
-              learning to improve my craft. Let's collaborate and bring your
-              ideas to life!
-            </span>
-          </p>
+          <motion.p 
+            className="text-lg leading-relaxed mb-6"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            viewport={{ once: true }}
+          >
+            Motivated Computer Science student with strong expertise in full-stack development, 
+            machine learning, and building responsive web applications.
+          </motion.p>
+          
+          <motion.p 
+            className="text-lg leading-relaxed mb-6"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+            viewport={{ once: true }}
+          >
+            Proficient in modern web frameworks like React.js, Express.js, and backend technologies 
+            including Node.js and MongoDB. Adept at leveraging data structures, algorithms, and
+            cloud computing concepts to deliver secure and efficient solutions.
+          </motion.p>
+          
+          <motion.p 
+            className="text-lg leading-relaxed"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.6 }}
+            viewport={{ once: true }}
+          >
+            Collaborative and proactive, with a focus on problem-solving and communication.
+            Passionate about creating applications that provide excellent user experiences
+            while solving real-world problems.
+          </motion.p>
         </motion.div>
-      </motion.div>
+
+        {/* Skills Grid Section */}
+        <motion.div 
+          className="lg:w-1/2 grid grid-cols-1 sm:grid-cols-2 gap-6"
+          initial={{ opacity: 0, x: 50 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true }}
+        >
+          {aboutItems.map((item, index) => (
+            <motion.div 
+              key={index}
+              className="p-6 bg-secondary rounded-lg shadow-lg flex flex-col items-center text-center"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+              viewport={{ once: true }}
+              whileHover={{ 
+                scale: 1.03,
+                boxShadow: "0px 8px 16px rgba(56, 249, 215, 0.2)"
+              }}
+            >
+              <div className="mb-4">{item.icon}</div>
+              <h3 className="text-xl font-semibold text-primary mb-2">{item.title}</h3>
+              <p className="text-light text-sm">{item.description}</p>
+            </motion.div>
+          ))}
+        </motion.div>
+      </div>
     </motion.section>
   );
 };

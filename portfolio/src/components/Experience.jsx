@@ -10,14 +10,14 @@ import VegentoLogo from "../assets/logos/vegento.jpeg"; // ← Your vegento logo
 
 const experiences = [
   {
-    title: "React Native Intern",
-    company: "Cufront Healthcare, India",
-    duration: "Dec 2024 – Feb 2025",
+    title: "Full Stack Developer Intern",
+    company: "Ozyus Technologies Rajkot, Gujarat, India",
+    duration: "January 2025 – February 2025",
     logo: CufrontLogo,
     responsibilities: [
-      "Developed a cross-platform mobile app enabling doctor discovery, appointment booking, and profile management.",
-      "Designed reusable UI components for appointment slots and availability using React Native.",
-      "Collaborated with backend and design teams, ensuring clean Git workflows and unit-tested code.",
+      "Completed a 2-month internship focused on full-stack web application development.",
+      "Enhanced JavaScript, React.js, and Node.js proficiency, contributing to cross-functional team projects.",
+      "Improved performance of web applications by optimizing React.js components and Node.js backend queries.",
     ],
   },
 ];

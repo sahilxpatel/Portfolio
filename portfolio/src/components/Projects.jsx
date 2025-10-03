@@ -4,14 +4,17 @@ import ecommerceImg from "../assets/images/e-commerce.jpg";
 import musicPlayerImg from "../assets/images/music-player.webp";
 import chatbotImg from "../assets/images/chatbot.jpg";
 import ProjectModal from "./ProjectModal";
-import wellnestImg from "../assets/images/wellnest.png";
+import Autism from "../assets/images/Autism.png";
 import pricetrackerImg from "../assets/images/pricetrackerImg.png";
-import cozyImg from "../assets/images/cozy.png";
+import studyNotionImg from "../assets/images/studyNotionImg.png";
+import Horizon from "../assets/images/Horizon.png";
 import proxyImg from "../assets/images/proxy.png";
+import { FaGithub, FaExternalLinkAlt, FaStar } from "react-icons/fa";
 
 const Projects = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [modalProject, setModalProject] = useState(null);
+  const [filter, setFilter] = useState("all");
 
   const handleProjectClick = (projectKey) => {
     setModalProject(projectKey);
@@ -20,150 +23,297 @@ const Projects = () => {
 
   const projects = [
     {
-      title: "Full Stack Wellness App",
+      title: "Interactive Autism Trait Assessment Platform",
       description:
-        "Production-grade wellness platform enabling expert consultations, health center discovery, and user health logging.",
-      image: wellnestImg,
-      modalKey: "wellnessApp",
-      tech: ["Next.js", "TypeScript", "PostgreSQL", "Node.js", "OAuth"],
-    },
-
-    {
-      title: "Real-Time Weather App",
-      description:
-        "Weather application with location-based updates, 5-day forecasts, and efficient state management via React Query.",
-      image: cozyImg,
-      modalKey: "weatherApp",
-      tech: ["React.js", "React Query", "Tailwind", "Weather API"],
-    },
-    {
-      title: "Amazon Price Tracker",
-      description:
-        "Price tracking app that monitors Amazon product links and sends email alerts on price drops. Built with Next.js, TypeScript, Bright Data for scraping, and NodeMailer for notifications.",
-      image: pricetrackerImg,
-      modalKey: "priceTrackerApp",
-      tech: ["Next.js", "TypeScript", "NodeMailer", "Bright Data"],
+        "This platform is a web-based tool designed to provide a preliminary assessment of autism spectrum traits through a series of interactive games and a questionnaire.",
+      image: Autism,
+      link: "https://github.com/sahilxpatel/Interactive-Autism-Trait-Assessment-Platform",
+      tech: [
+        "React",
+        "Vite",
+        "TypeScript",
+        "Tailwind CSS",
+        "Firebase",
+        "Framer Motion",
+        "Flask",
+        "Python",
+        "OpenCV",
+      ],
+      featured: true
     },
     {
-      title: "AI Powered Browser Assistant",
+      title: "Horizon",
       description:
-        "Python-based AI agent that automates browser tasks using natural language commands using Playwright and OpenAI GPT.",
-      image: chatbotImg,
-      link: "https://github.com/devopriyanshu/HackOnSunday/tree/main/sunday1_ai_browser_agent",
-      tech: ["Python", "Playwright", "OpenAI API"],
+        "MERN web application for tour operators to manage and organize tours. It offers features such as tour package creation, itinerary customization, and pricing management. Customers can search for and book tours based on their preferences.",
+      image: Horizon,
+      link: "https://github.com/sahilxpatel/Horizon",
+      tech: ["Express", "Mongoose", "MongoDB", "Render", "Postman"],
     },
     {
-      title: "Multithreaded Proxy Server",
+      title: "StudyNotion , Ed-tech Platform",
       description:
-        "High-performance proxy server built with C++ supporting multithreading and concurrent client handling. Implements request forwarding, caching, and logging for HTTP traffic analysis.",
-      image: proxyImg,
-      modalKey: "proxyServer",
-      tech: ["C++", "Multithreading", "Socket Programming"],
-    },
+        "StudyNotion is a fully functional ed-tech platform that enables users to create, consume, and rate educational content. The platform is built using the MERN stack, which includes ReactJS, NodeJS, MongoDB, and ExpressJS.",
+      image: studyNotionImg,
+      modalKey: "studyNotionApp",
+      tech: ["Node.js", "JavaScript", "MongoDB", "Tailwind CSS"],
+    }
   ];
 
   const modalData = {
-    priceTrackerApp: {
-      codeUrl: "https://github.com/devopriyanshu/pricetracker",
-      liveUrl: "https://pricetracker-ochre.vercel.app/",
-    },
-    wellnessApp: {
-      codeUrl: "https://github.com/devopriyanshu/WellNest",
-    },
-    weatherApp: {
-      codeUrl: "https://github.com/devopriyanshu/cozy",
-      liveUrl: "https://cozywthr.netlify.app/",
-    },
-    hiregenzo: {
-      codeUrl: "https://github.com/anjali-1607/HireGenZ_frontend",
-      backendUrl: "https://github.com/anjali-1607/HireGenZ_backend",
-    },
-    shoes: {
-      frontendUrl: "https://github.com/anjali-1607/shoes_website",
-      backendUrl: "https://github.com/anjali-1607/shoes_website_backend",
+    studyNotionApp: {
+      codeUrl: "https://github.com/sahilxpatel/StudyNotion---Ed-tech-Platform",
+      liveUrl: "https://study-notion-ed-tech-platform-amber.vercel.app/",
     },
   };
+
+  // Filter projects
+  const filteredProjects = filter === "all" 
+    ? projects 
+    : filter === "featured" 
+      ? projects.filter(p => p.featured) 
+      : projects.filter(p => !p.featured);
+
+  const featuredProjects = projects.filter(p => p.featured);
+  const regularProjects = projects.filter(p => !p.featured);
 
   return (
     <motion.section
       id="projects"
-      className="mb-20 px-6 sm:px-12 md:px-20 lg:px-36"
+      className="py-20 px-6 sm:px-12 md:px-20 lg:px-36"
       initial={{ opacity: 0, y: 50 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 1 }}
       viewport={{ once: true }}
     >
-      <h2 className="text-2xl sm:text-3xl font-bold text-primary mb-8 text-center">
-        Projects
-      </h2>
-      <motion.div
-        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
-        initial="hidden"
-        animate="visible"
-        variants={{
-          hidden: { opacity: 0 },
-          visible: {
-            opacity: 1,
-            transition: {
-              staggerChildren: 0.2,
-            },
-          },
-        }}
+      <motion.h2 
+        className="text-2xl sm:text-3xl font-bold text-primary mb-4 text-center"
+        initial={{ opacity: 0, y: -20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+        viewport={{ once: true }}
       >
-        {projects.map((project, index) => (
-          <motion.div
-            key={index}
-            className="p-6 bg-secondary rounded-lg shadow-lg cursor-pointer"
-            whileHover={{
-              scale: 1.02,
-              boxShadow: "0px 8px 16px rgba(56, 249, 215, 0.5)",
-            }}
-            variants={{
-              hidden: { opacity: 0, scale: 0.95 },
-              visible: { opacity: 1, scale: 1 },
-            }}
-            transition={{ duration: 0.3 }}
-          >
-            <img
-              src={project.image}
-              alt={project.title}
-              className="w-full h-40 object-cover rounded-lg mb-4"
-            />
-            <h3 className="text-xl font-semibold text-light mb-2">
-              {project.title}
-            </h3>
-            <p className="text-lg text-gray-400 mb-4">{project.description}</p>
-            <div className="flex flex-wrap gap-2 mb-4">
-              {project.tech?.map((tool, i) => (
-                <span
-                  key={i}
-                  className="px-3 py-1 text-sm rounded-full bg-[#2b2b2b] text-gray-200 border border-gray-600"
-                >
-                  {tool}
-                </span>
-              ))}
-            </div>
+        Projects
+      </motion.h2>
 
-            {project.modalKey ? (
-              <button
-                onClick={() => handleProjectClick(project.modalKey)}
-                className="text-primary hover:underline"
-              >
-                View Project
-              </button>
-            ) : (
-              <a
-                href={project.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary hover:underline"
-              >
-                View Project
-              </a>
-            )}
-          </motion.div>
-        ))}
+      <motion.p
+        className="text-light text-center max-w-2xl mx-auto mb-12"
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        transition={{ duration: 0.5, delay: 0.2 }}
+        viewport={{ once: true }}
+      >
+        Here are some of my recent projects that showcase my skills and expertise in web development.
+      </motion.p>
+
+      {/* Project Filter */}
+      <motion.div 
+        className="flex justify-center mb-12"
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, delay: 0.3 }}
+        viewport={{ once: true }}
+      >
+        <div className="flex space-x-4 bg-secondary p-2 rounded-lg">
+          <button 
+            className={`px-4 py-2 rounded-md transition-all ${filter === 'all' ? 'bg-primary text-dark font-medium' : 'text-light hover:bg-dark/50'}`}
+            onClick={() => setFilter('all')}
+          >
+            All Projects
+          </button>
+          <button 
+            className={`px-4 py-2 rounded-md transition-all ${filter === 'featured' ? 'bg-primary text-dark font-medium' : 'text-light hover:bg-dark/50'}`}
+            onClick={() => setFilter('featured')}
+          >
+            Featured
+          </button>
+          <button 
+            className={`px-4 py-2 rounded-md transition-all ${filter === 'other' ? 'bg-primary text-dark font-medium' : 'text-light hover:bg-dark/50'}`}
+            onClick={() => setFilter('other')}
+          >
+            Other
+          </button>
+        </div>
       </motion.div>
+
+      {/* Featured Projects Section - Only show when filter is 'all' or 'featured' */}
+      {(filter === 'all' || filter === 'featured') && featuredProjects.length > 0 && (
+        <>
+          <motion.h3 
+            className="text-xl text-primary font-semibold mb-8 flex items-center justify-center"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ duration: 0.5, delay: 0.4 }}
+            viewport={{ once: true }}
+          >
+            <FaStar className="mr-2 text-yellow-400" /> Featured Projects
+          </motion.h3>
+          
+          <motion.div
+            className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16"
+            initial="hidden"
+            animate="visible"
+            variants={{
+              hidden: { opacity: 0 },
+              visible: {
+                opacity: 1,
+                transition: {
+                  staggerChildren: 0.2,
+                },
+              },
+            }}
+          >
+            {featuredProjects.map((project, index) => (
+              <motion.div
+                key={`featured-${index}`}
+                className="p-6 bg-secondary rounded-lg shadow-lg overflow-hidden"
+                whileHover={{
+                  scale: 1.02,
+                  boxShadow: "0px 8px 16px rgba(56, 249, 215, 0.5)",
+                }}
+                variants={{
+                  hidden: { opacity: 0, scale: 0.95 },
+                  visible: { opacity: 1, scale: 1 },
+                }}
+                transition={{ duration: 0.3 }}
+              >
+                <div className="relative overflow-hidden rounded-lg mb-6 h-64">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="w-full h-full object-cover rounded-lg transition-transform duration-500 hover:scale-110"
+                  />
+                  <div className="absolute top-3 right-3 bg-primary text-dark px-3 py-1 rounded-full text-sm font-medium flex items-center">
+                    <FaStar className="mr-1" /> Featured
+                  </div>
+                </div>
+                
+                <h3 className="text-2xl font-semibold text-light mb-3">
+                  {project.title}
+                </h3>
+                
+                <p className="text-gray-400 mb-6 line-clamp-3">{project.description}</p>
+                
+                <div className="flex flex-wrap gap-2 mb-6">
+                  {project.tech?.map((tool, i) => (
+                    <span
+                      key={i}
+                      className="px-3 py-1 text-sm rounded-full bg-[#2b2b2b] text-gray-200 border border-gray-600"
+                    >
+                      {tool}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="flex space-x-4">
+                  {project.modalKey ? (
+                    <button
+                      onClick={() => handleProjectClick(project.modalKey)}
+                      className="flex items-center gap-2 bg-primary/90 hover:bg-primary text-dark px-4 py-2 rounded-md transition-all font-medium"
+                    >
+                      <FaExternalLinkAlt /> View Project
+                    </button>
+                  ) : (
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 bg-primary/90 hover:bg-primary text-dark px-4 py-2 rounded-md transition-all font-medium"
+                    >
+                      <FaGithub /> View Project
+                    </a>
+                  )}
+                </div>
+              </motion.div>
+            ))}
+          </motion.div>
+        </>
+      )}
+
+      {/* Regular Projects - Always show unless filter is 'featured' */}
+      {(filter === 'all' || filter === 'other') && regularProjects.length > 0 && (
+        <>
+          {filter === 'all' && (
+            <motion.h3 
+              className="text-xl text-primary font-semibold mb-8 text-center"
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              transition={{ duration: 0.5, delay: 0.4 }}
+              viewport={{ once: true }}
+            >
+              Other Projects
+            </motion.h3>
+          )}
+          
+          <motion.div
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+            initial="hidden"
+            animate="visible"
+            variants={{
+              hidden: { opacity: 0 },
+              visible: {
+                opacity: 1,
+                transition: {
+                  staggerChildren: 0.2,
+                },
+              },
+            }}
+          >
+            {regularProjects.map((project, index) => (
+              <motion.div
+                key={`regular-${index}`}
+                className="p-6 bg-secondary rounded-lg shadow-lg cursor-pointer"
+                whileHover={{
+                  scale: 1.02,
+                  boxShadow: "0px 8px 16px rgba(56, 249, 215, 0.5)",
+                }}
+                variants={{
+                  hidden: { opacity: 0, scale: 0.95 },
+                  visible: { opacity: 1, scale: 1 },
+                }}
+                transition={{ duration: 0.3 }}
+              >
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className="w-full h-40 object-cover rounded-lg mb-4"
+                />
+                <h3 className="text-xl font-semibold text-light mb-2">
+                  {project.title}
+                </h3>
+                <p className="text-lg text-gray-400 mb-4">{project.description}</p>
+                <div className="flex flex-wrap gap-2 mb-4">
+                  {project.tech?.map((tool, i) => (
+                    <span
+                      key={i}
+                      className="px-3 py-1 text-sm rounded-full bg-[#2b2b2b] text-gray-200 border border-gray-600"
+                    >
+                      {tool}
+                    </span>
+                  ))}
+                </div>
+
+                {project.modalKey ? (
+                  <button
+                    onClick={() => handleProjectClick(project.modalKey)}
+                    className="text-primary hover:underline flex items-center gap-1"
+                  >
+                    <FaExternalLinkAlt className="text-sm" /> View Project
+                  </button>
+                ) : (
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-primary hover:underline flex items-center gap-1"
+                  >
+                    <FaGithub className="text-sm" /> View on GitHub
+                  </a>
+                )}
+              </motion.div>
+            ))}
+          </motion.div>
+        </>
+      )}
 
       {/* Modal */}
       {modalProject && (
