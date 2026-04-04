@@ -49,7 +49,7 @@ const About = () => {
       <div className="flex flex-col lg:flex-row gap-12">
         {/* Bio Section */}
         <motion.div
-          className="lg:w-1/2 text-light p-6 bg-secondary rounded-lg shadow-lg"
+          className="lg:w-1/2 text-light p-6 bg-secondary rounded-lg shadow-lg border-l-4 border-primary"
           initial={{ opacity: 0, x: -50 }}
           whileInView={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8 }}

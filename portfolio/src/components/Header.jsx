@@ -1,8 +1,39 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 
 const Header = () => {
   const [activeSection, setActiveSection] = useState("home");
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  const navItems = [
+    { id: "home", label: "Home" },
+    { id: "about", label: "About" },
+    { id: "skills", label: "Skills" },
+    { id: "experience", label: "Experience" },
+    { id: "projects", label: "Projects" },
+    { id: "contact", label: "Contact" },
+  ];
+
+  // Scroll-spy: detect which section is in view
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50);
+
+      const sections = navItems.map((item) => document.getElementById(item.id));
+      const scrollPosition = window.scrollY + 120;
+
+      for (let i = sections.length - 1; i >= 0; i--) {
+        const section = sections[i];
+        if (section && section.offsetTop <= scrollPosition) {
+          setActiveSection(navItems[i].id);
+          break;
+        }
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   const handleNavClick = (section) => {
     setActiveSection(section);
@@ -10,12 +41,12 @@ const Header = () => {
     if (targetElement) {
       targetElement.scrollIntoView({ behavior: "smooth" });
     }
-    setIsMobileMenuOpen(false); // Close mobile menu after navigation
+    setIsMobileMenuOpen(false);
   };
 
   return (
-    <header className="fixed top-0 left-0 w-full z-50">
-      <div className="bg-dark py-4 px-6 sm:px-12 md:px-20 shadow-md lg:bg-dark lg:py-4">
+    <header className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${scrolled ? "shadow-lg" : ""}`}>
+      <div className={`py-4 px-6 sm:px-12 md:px-20 transition-all duration-500 ${scrolled ? "bg-dark/80 backdrop-blur-xl border-b border-white/5" : "bg-dark/50 backdrop-blur-md"}`}>
         <div className="flex justify-between lg:justify-center items-center">
           {/* Hamburger Menu for Mobile */}
           <div className="lg:hidden">
@@ -36,8 +67,8 @@ const Header = () => {
                   strokeLinejoin="round"
                   d={
                     isMobileMenuOpen
-                      ? "M6 18L18 6M6 6l12 12" // X icon
-                      : "M4 6h16M4 12h16M4 18h16" // Hamburger icon
+                      ? "M6 18L18 6M6 6l12 12"
+                      : "M4 6h16M4 12h16M4 18h16"
                   }
                 />
               </svg>
@@ -46,20 +77,14 @@ const Header = () => {
 
           {/* Desktop Menu */}
           <nav className="hidden lg:flex space-x-8">
-            {[
-              { id: "home", label: "Home" },
-              { id: "about", label: "About" },
-              { id: "skills", label: "Skills" },
-              { id: "projects", label: "Projects" },
-              { id: "experience", label: "Experience" },
-              // { id: "achievements", label: "Achievements" }, // Temporarily removed
-              { id: "contact", label: "Contact" },
-            ].map(({ id, label }) => (
+            {navItems.map(({ id, label }) => (
               <button
                 key={id}
                 onClick={() => handleNavClick(id)}
-                className={`text-light transition duration-300 relative ${
-                  activeSection === id ? "active-link" : "hover:text-primary"
+                className={`text-light transition-all duration-300 relative py-1 ${
+                  activeSection === id
+                    ? "active-link text-primary font-medium"
+                    : "hover:text-primary"
                 }`}
               >
                 {label}
@@ -71,22 +96,16 @@ const Header = () => {
 
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
-        <div className="lg:hidden bg-dark/90 absolute top-16 left-0 w-full py-4 px-6 mb-16">
+        <div className="lg:hidden bg-dark/90 backdrop-blur-xl absolute top-16 left-0 w-full py-4 px-6 border-b border-white/5">
           <nav className="flex flex-col space-y-4">
-            {[
-              { id: "home", label: "Home" },
-              { id: "about", label: "About" },
-              { id: "skills", label: "Skills" },
-              { id: "projects", label: "Projects" },
-              { id: "experience", label: "Experience" },
-              // { id: "achievements", label: "Achievements" }, // Temporarily removed
-              { id: "contact", label: "Contact" },
-            ].map(({ id, label }) => (
+            {navItems.map(({ id, label }) => (
               <button
                 key={id}
                 onClick={() => handleNavClick(id)}
                 className={`text-light transition duration-300 relative ${
-                  activeSection === id ? "active-link" : "hover:text-primary"
+                  activeSection === id
+                    ? "active-link text-primary font-medium"
+                    : "hover:text-primary"
                 }`}
               >
                 {label}

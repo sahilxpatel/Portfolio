@@ -1,23 +1,22 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { FaBriefcase } from "react-icons/fa";
+import { FaBriefcase, FaCalendarAlt } from "react-icons/fa";
 
 // Import company logos
-import CufrontLogo from "../assets/logos/cufront.png";
-import EasyCRMLogo from "../assets/logos/easycrm.jpg";
-import HelpyMotoLogo from "../assets/logos/helpymoto.jpg";
-import VegentoLogo from "../assets/logos/vegento.jpeg"; // ← Your vegento logo file
+import IndianCapitalLogo from "../assets/logos/indian_capital_and_investment_cbe_ltd_logo.jpeg";
 
 const experiences = [
   {
     title: "Full Stack Developer Intern",
-    company: "Ozyus Technologies Rajkot, Gujarat, India",
-    duration: "January 2025 – February 2025",
-    logo: CufrontLogo,
+    company: "Indian Capital and Investment (Coimbatore) Limited",
+    duration: "December 21, 2025 – March 31, 2026",
+    logo: IndianCapitalLogo,
     responsibilities: [
-      "Completed a 2-month internship focused on full-stack web application development.",
-      "Enhanced JavaScript, React.js, and Node.js proficiency, contributing to cross-functional team projects.",
-      "Improved performance of web applications by optimizing React.js components and Node.js backend queries.",
+      "Developed and deployed scalable full-stack applications using Next.js, React.js, Node.js, and TypeScript, delivering 3+ production-ready modules.",
+      "Developed secure backend APIs and implemented scalable authentication using Firebase Authentication (JWT/session-based), improving system reliability by ~30%.",
+      "Optimized frontend performance and database queries (MongoDB, Firestore), reducing load time by 20–35%.",
+      "Implemented serverless solutions using GCP & Firebase, lowering infrastructure overhead by ~40%.",
+      "Automated workflows with Playwright and streamlined CI/CD pipelines, saving 50+ hours/month and cutting deployment time by ~60%."
     ],
   },
 ];
@@ -26,60 +25,66 @@ const Experience = () => {
   return (
     <motion.section
       id="experience"
-      className="text-light pb-20 lg:pt-16 px-6 sm:px-12 md:px-20 lg:px-36"
+      className="text-light py-20 px-6 sm:px-12 md:px-20 lg:px-36"
       initial={{ opacity: 0, y: 50 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 1 }}
       viewport={{ once: true }}
     >
-      <div className="max-w-6xl mx-auto text-center mb-16">
-        <h2 className="text-2xl sm:text-3xl font-bold text-primary mb-8 text-center">
+      <div className="max-w-4xl mx-auto">
+        <h2 className="text-2xl sm:text-3xl font-bold text-primary mb-12 text-center">
           Work Experience
         </h2>
-      </div>
 
-      {/* Grid Layout */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-12">
         {experiences.map((exp, index) => (
           <motion.div
             key={index}
-            className="relative group bg-gradient-to-r from-secondary to-dark rounded-lg p-6 shadow-lg overflow-hidden transition-transform transform hover:scale-105"
+            className="relative group bg-secondary rounded-xl p-8 shadow-lg border border-white/5 overflow-hidden"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.5,
-              delay: index * 0.2,
-            }}
+            transition={{ duration: 0.5, delay: index * 0.2 }}
             viewport={{ once: true }}
+            whileHover={{ boxShadow: "0 0 30px rgba(56, 249, 214, 0.15)", borderColor: "rgba(56, 249, 214, 0.3)" }}
           >
-            {/* Background Element */}
-            <div className="absolute inset-0 bg-primary/10 blur-2xl opacity-50 group-hover:opacity-80 transition-opacity"></div>
-
-            {/* Logo */}
-            <div className="z-10 relative flex justify-center mb-6">
-              <img
-                src={exp.logo}
-                alt={`${exp.company} Logo`}
-                className="w-20 h-20 object-contain rounded-full shadow-md transform group-hover:scale-110 transition-transform duration-300"
-              />
-            </div>
-
-            {/* Title & Company */}
-            <div className="z-10 relative text-center mb-4">
-              <div className="flex justify-center items-center mb-2">
-                <FaBriefcase className="text-primary text-2xl mr-2" />
-                <h3 className="text-xl font-semibold text-primary">
-                  {exp.title}
-                </h3>
+            {/* Top row: Logo + Title + Duration */}
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6 mb-8">
+              {/* Logo */}
+              <div className="w-20 h-20 bg-white rounded-2xl shadow-md p-2 flex-shrink-0 flex items-center justify-center">
+                <img
+                  src={exp.logo}
+                  alt={`${exp.company} Logo`}
+                  className="max-w-full max-h-full object-contain mix-blend-multiply"
+                />
               </div>
-              <p className="text-md font-medium text-light">{exp.company}</p>
-              <p className="text-sm text-light italic">{exp.duration}</p>
+
+              {/* Title & Company */}
+              <div className="flex-1">
+                <div className="flex items-center gap-2 mb-1">
+                  <FaBriefcase className="text-primary text-lg" />
+                  <h3 className="text-xl font-bold text-white">{exp.title}</h3>
+                </div>
+                <p className="text-lg font-medium text-primary/80">{exp.company}</p>
+                <div className="flex items-center gap-2 mt-1">
+                  <FaCalendarAlt className="text-gray-400 text-sm" />
+                  <p className="text-sm text-gray-400">{exp.duration}</p>
+                </div>
+              </div>
             </div>
 
             {/* Responsibilities */}
-            <ul className="z-10 relative list-disc list-inside space-y-2 text-sm text-light leading-relaxed">
+            <ul className="space-y-3">
               {exp.responsibilities.map((item, idx) => (
-                <li key={idx}>{item}</li>
+                <motion.li
+                  key={idx}
+                  className="flex items-start gap-3 text-gray-300 text-sm leading-relaxed"
+                  initial={{ opacity: 0, x: -10 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.3, delay: idx * 0.05 }}
+                  viewport={{ once: true }}
+                >
+                  <span className="mt-1.5 w-2 h-2 rounded-full bg-primary flex-shrink-0"></span>
+                  <span>{item}</span>
+                </motion.li>
               ))}
             </ul>
           </motion.div>

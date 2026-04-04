@@ -3,14 +3,36 @@ import React from "react";
 import {
   FaLinkedin,
   FaGithub,
-  FaInstagram,
   FaEnvelope,
   FaPhone,
   FaMapMarkerAlt,
+  FaHeart,
 } from "react-icons/fa";
-import ContactForm from "./ContactForm"; // Import the ContactForm component
 
 const Footer = () => {
+  const socialLinks = [
+    {
+      href: "https://www.linkedin.com/in/sahil-ajani-b2625a24b",
+      icon: <FaLinkedin />,
+      label: "LinkedIn",
+    },
+    {
+      href: "https://github.com/sahilxpatel",
+      icon: <FaGithub />,
+      label: "GitHub",
+    },
+    {
+      href: "mailto:sahilajani04@gmail.com",
+      icon: <FaEnvelope />,
+      label: "Email",
+    },
+    {
+      href: "tel:+918733954190",
+      icon: <FaPhone />,
+      label: "Phone",
+    },
+  ];
+
   return (
     <footer
       className="bg-gradient-to-r from-dark via-secondary to-dark text-light py-12 px-6 sm:px-12 md:px-20 lg:px-36"
@@ -18,110 +40,66 @@ const Footer = () => {
     >
       <div className="max-w-6xl mx-auto">
         {/* Social Media Section */}
-        <div className="flex flex-col items-center mb-12 animate-fadeIn">
+        <div className="flex flex-col items-center mb-12">
           <h2 className="text-2xl sm:text-3xl font-bold text-primary mb-8 text-center">
-            Follow Me
+            Let's Connect
           </h2>
           <div className="flex space-x-8">
-            <a
-              href="www.linkedin.com/in/sahil-ajani-b2625a24b"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-primary text-3xl hover:text-primary transition-colors duration-300"
-              aria-label="LinkedIn"
-            >
-              <FaLinkedin className="hover:shadow-glow transition-colors duration-300" />
-            </a>
-            <a
-              href="https://github.com/sahilxpatel"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-primary text-3xl hover:text-primary transition-colors duration-300"
-              aria-label="GitHub"
-            >
-              <FaGithub className="hover:shadow-glow transition-shadow duration-300" />
-            </a>
-            {/* <a
-              href="https://www.instagram.com/anjali_rajpoot_1609/profilecard/?igsh=MWZmZmt5eXQ3bHVqMQ=="
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-primary text-3xl hover:text-primary transition-colors duration-300"
-              aria-label="Instagram"
-            >
-              <FaInstagram className="hover:shadow-glow transition-shadow duration-300" />
-            </a> */}
-            <a
-              href="mailto:sahilajani04@gmail.com"
-              className="text-primary text-3xl hover:text-primary transition-colors duration-300"
-              aria-label="Email"
-            >
-              <FaEnvelope className="hover:shadow-glow transition-shadow duration-300" />
-            </a>
-            <a
-              href="tel:+918733954190"
-              className="text-primary text-3xl hover:text-primary transition-colors duration-300"
-              aria-label="Phone"
-            >
-              <FaPhone className="hover:shadow-glow transition-shadow duration-300" />
-            </a>
+            {socialLinks.map(({ href, icon, label }) => (
+              <a
+                key={label}
+                href={href}
+                target={href.startsWith("mailto:") || href.startsWith("tel:") ? undefined : "_blank"}
+                rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+                className="text-primary text-3xl hover:text-white hover:scale-125 transition-all duration-300"
+                aria-label={label}
+              >
+                {icon}
+              </a>
+            ))}
           </div>
         </div>
 
         {/* Divider */}
-        <hr className="border-secondary mb-12" />
+        <hr className="border-white/10 mb-12" />
 
-        {/* Contact and Info Section */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-          {/* Contact Information */}
-          <div className="animate-fadeIn">
-            <h3 className="text-2xl font-semibold text-primary mb-6">
-              Contact Me
-            </h3>
-            <ul className="space-y-6">
-              <li className="flex items-center">
-                <FaEnvelope className="text-primary text-xl mr-4" />
-                <a
-                  href="mailto:anjalirajpoot1603@gmail.com"
-                  className="hover:text-secondary transition-colors duration-300 text-lg"
-                >
-                  sahilajani04@gmail.com
-                </a>
-              </li>
-              <li className="flex items-center">
-                <FaPhone className="text-primary text-xl mr-4" />
-                <a
-                  href="tel:+917879667031"
-                  className="hover:text-secondary transition-colors duration-300 text-lg"
-                >
-                  +91 8733954190
-                </a>
-              </li>
-              <li className="flex items-center">
-                <FaMapMarkerAlt className="text-primary text-xl mr-4" />
-                <span className="text-lg">Rajkot , Gujarat, India</span>
-              </li>
-            </ul>
-          </div>
-
-          {/* Additional Information and Contact Form */}
-          <div className="animate-fadeIn">
-            <h3 className="text-2xl font-semibold text-primary mb-6">
-              More Info
-            </h3>
-            <p className="text-lg mb-4">
-              I'm available for freelance projects and collaborations. Feel free
-              to send me a message using the form below to discuss how we can
-              work together to achieve your goals.
-            </p>
-            {/* Contact Form */}
-            <ContactForm />
-          </div>
+        {/* Contact Information */}
+        <div className="max-w-xl mx-auto">
+          <h3 className="text-2xl font-semibold text-primary mb-6 text-center">
+            Contact Info
+          </h3>
+          <ul className="space-y-4">
+            <li className="flex items-center justify-center gap-4">
+              <FaEnvelope className="text-primary text-lg" />
+              <a
+                href="mailto:sahilajani04@gmail.com"
+                className="hover:text-primary transition-colors duration-300 text-lg"
+              >
+                sahilajani04@gmail.com
+              </a>
+            </li>
+            <li className="flex items-center justify-center gap-4">
+              <FaPhone className="text-primary text-lg" />
+              <a
+                href="tel:+918733954190"
+                className="hover:text-primary transition-colors duration-300 text-lg"
+              >
+                +91 8733954190
+              </a>
+            </li>
+            <li className="flex items-center justify-center gap-4">
+              <FaMapMarkerAlt className="text-primary text-lg" />
+              <span className="text-lg">Rajkot, Gujarat, India</span>
+            </li>
+          </ul>
         </div>
 
         {/* Footer Bottom */}
-        <div className="mt-12 border-t border-secondary pt-6 animate-fadeIn">
-          <p className="text-center text-light text-sm">
-            &copy; {new Date().getFullYear()} Sahil Ajani. All rights reserved.
+        <div className="mt-12 border-t border-white/10 pt-6">
+          <p className="text-center text-gray-400 text-sm flex items-center justify-center gap-1">
+            &copy; {new Date().getFullYear()} Sahil Ajani. Built with
+            <FaHeart className="text-red-500 text-xs" />
+            using React.js
           </p>
         </div>
       </div>

@@ -101,7 +101,7 @@ const App = () => {
           transition={{ duration: 1 }}
           viewport={{ once: true }}
         >
-          <Projects />
+          <Experience />
         </motion.div>
         <motion.div
           initial={{ opacity: 0, y: 50 }}
@@ -109,7 +109,7 @@ const App = () => {
           transition={{ duration: 1 }}
           viewport={{ once: true }}
         >
-          <Experience />
+          <Projects />
         </motion.div>
         {/* Achievements Section - Commented out but data preserved in Achievements.jsx */}
         {/* <motion.div

@@ -170,7 +170,7 @@ const ContactForm = () => {
         <div className="text-center py-12">
           <h2 className="text-2xl font-bold text-primary mb-4">Thank You!</h2>
           <p className="text-light">
-            Your message has been successfully sent to Priyanshu. We appreciate
+            Your message has been successfully sent to Sahil. I appreciate
             your time and will get back to you shortly.
           </p>
         </div>

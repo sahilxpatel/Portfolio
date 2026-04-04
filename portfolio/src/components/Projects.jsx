@@ -197,7 +197,7 @@ const Projects = () => {
                   {project.tech?.map((tool, i) => (
                     <span
                       key={i}
-                      className="px-3 py-1 text-sm rounded-full bg-[#2b2b2b] text-gray-200 border border-gray-600"
+                      className="px-3 py-1 text-sm rounded-full bg-white/5 border border-white/10 hover:border-primary/60 hover:bg-primary/10 transition-all duration-300 text-gray-300 hover:text-white"
                     >
                       {tool}
                     </span>
@@ -285,7 +285,7 @@ const Projects = () => {
                   {project.tech?.map((tool, i) => (
                     <span
                       key={i}
-                      className="px-3 py-1 text-sm rounded-full bg-[#2b2b2b] text-gray-200 border border-gray-600"
+                      className="px-3 py-1 text-sm rounded-full bg-white/5 border border-white/10 hover:border-primary/60 hover:bg-primary/10 transition-all duration-300 text-gray-300 hover:text-white"
                     >
                       {tool}
                     </span>

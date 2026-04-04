@@ -55,7 +55,7 @@ const Hero = () => {
       initial={{ opacity: 0, y: 50 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 1 }}
-      className="h-screen flex flex-col-reverse md:flex-row items-center justify-between px-6 sm:px-12 md:px-20 lg:px-36 pb-0 mb-0 sm:pb-0 sm:mb-0"
+      className="min-h-[70vh] pt-32 pb-10 flex flex-col-reverse md:flex-row items-center justify-between px-6 sm:px-12 md:px-20 lg:px-36"
       id="home"
     >
       {/* Left Section */}
@@ -83,7 +83,7 @@ const Hero = () => {
           transition={{ duration: 0.5, delay: 0.2 }}
           className="mt-4"
         >
-          <h2 className="text-lg sm:text-xl md:text-2xl text-light font-semibold">
+          <h2 className="text-lg sm:text-xl md:text-2xl font-semibold gradient-text">
             Building the Future of Web Development
           </h2>
         </motion.div>
@@ -130,9 +130,9 @@ const Hero = () => {
           <a
             href="/Ajani Sahil.pdf"
             download="Ajani Sahil.pdf"
-            className="inline-flex items-center gap-2 bg-primary text-dark px-6 py-3 rounded-md shadow-lg hover:bg-light hover:scale-105 transform transition-all duration-300 font-medium text-lg"
+            className="inline-flex items-center gap-2 bg-primary text-dark px-8 py-3 rounded-full shadow-lg shadow-primary/20 hover:shadow-primary/40 hover:scale-105 transform transition-all duration-300 font-semibold text-base"
           >
-            <FaDownload className="text-dark" />
+            <FaDownload />
             Download Resume
           </a>
         </div>
