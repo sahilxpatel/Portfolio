@@ -19,7 +19,7 @@ const Skills = () => {
     {
       title: "Backend",
       icon: <FaServer className="text-green-500" />,
-      skills: ["Node.js", "Express.js", "REST APIs", "Firebase Auth", "JWT"],
+      skills: ["Node.js", "Express.js", "REST APIs", "Firebase Auth", "JWT", "Stripe", "Prisma ORM"],
     },
     {
       title: "Databases",
@@ -40,6 +40,11 @@ const Skills = () => {
       title: "Core",
       icon: <FaCode className="text-blue-500" />,
       skills: ["JavaScript", "TypeScript", "C++", "DSA", "OOP", "DBMS"],
+    },
+    {
+      title: "AI Tools",
+      icon: <FaCode className="text-purple-500" />,
+      skills: ["GitHub Copilot", "OpenAI Codex", "Cursor AI", "Antigravity AI", "Claude Code"],
     },
   ];
 

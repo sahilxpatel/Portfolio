@@ -8,22 +8,22 @@ const About = () => {
     {
       icon: <FaLaptopCode className="text-primary text-3xl" />,
       title: "Frontend Development",
-      description: "Creating responsive, intuitive user interfaces using React.js, Next.js, and modern CSS frameworks."
+      description: "Building responsive, accessible interfaces with React.js, Next.js, Tailwind CSS, and Framer Motion animations optimised for performance."
     },
     {
       icon: <FaServer className="text-primary text-3xl" />,
       title: "Backend Development",
-      description: "Building robust server-side applications with Node.js, Express, and RESTful API architecture."
+      description: "Designing secure, scalable server-side systems with Node.js, Express.js, RESTful APIs, JWT authentication, and serverless GCP/Firebase solutions."
     },
     {
       icon: <FaDatabase className="text-primary text-3xl" />,
       title: "Database Management",
-      description: "Designing and optimizing database schemas using MongoDB and SQL."
+      description: "Architecting and optimising schemas across PostgreSQL, MongoDB, Firestore, and SQL with Prisma ORM for efficient data handling."
     },
     {
       icon: <FaCode className="text-primary text-3xl" />,
       title: "Problem Solving",
-      description: "Applying algorithms and data structures to solve complex problems efficiently."
+      description: "Semi-Finalist at Flipkart Grid 7.0 and Rank 365 in TCS CodeVita Season 13 among 4 lakh participants, with strong DSA foundations in C++."
     }
   ];
 
@@ -62,8 +62,7 @@ const About = () => {
             transition={{ duration: 0.8, delay: 0.2 }}
             viewport={{ once: true }}
           >
-            Motivated Computer Science student with strong expertise in full-stack development, 
-            machine learning, and building responsive web applications.
+           Full Stack Developer with hands-on experience at Indian Capital and Investment Limited, where I shipped 3+ production-ready modules using Next.js, React.js, Node.js, and TypeScript.
           </motion.p>
           
           <motion.p 
@@ -73,9 +72,7 @@ const About = () => {
             transition={{ duration: 0.8, delay: 0.4 }}
             viewport={{ once: true }}
           >
-            Proficient in modern web frameworks like React.js, Express.js, and backend technologies 
-            including Node.js and MongoDB. Adept at leveraging data structures, algorithms, and
-            cloud computing concepts to deliver secure and efficient solutions.
+          Proficient in building secure, scalable web applications with PostgreSQL, MongoDB, Firebase, and cloud-native solutions on GCP. Experienced in JWT/session-based authentication, CI/CD pipelines, Playwright automation, and serverless architectures.
           </motion.p>
           
           <motion.p 

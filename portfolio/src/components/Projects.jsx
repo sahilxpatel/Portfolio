@@ -15,10 +15,18 @@ const Projects = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [modalProject, setModalProject] = useState(null);
   const [filter, setFilter] = useState("all");
+  const [expandedDescriptions, setExpandedDescriptions] = useState({});
 
   const handleProjectClick = (projectKey) => {
     setModalProject(projectKey);
     setIsModalOpen(true);
+  };
+
+  const toggleDescription = (projectTitle) => {
+    setExpandedDescriptions((current) => ({
+      ...current,
+      [projectTitle]: !current[projectTitle],
+    }));
   };
 
   const projects = [
@@ -44,22 +52,46 @@ const Projects = () => {
     {
       title: "Horizon",
       description:
-        "MERN web application for tour operators to manage and organize tours. It offers features such as tour package creation, itinerary customization, and pricing management. Customers can search for and book tours based on their preferences.",
+        "Full-stack travel booking platform built with Next.js 14, TypeScript, PostgreSQL, and Prisma ORM. Features Stripe checkout with webhook-driven payment updates, JWT authentication with bcrypt, and secure session management. Includes 9+ features: Wishlist, 12-category tour filter, day-by-day itinerary, side-by-side Tour Comparison, Infinite Scroll, and a CSS-variable-driven Dark/Light theme with system preference detection across 50+ curated tours. Shipped with a GitHub Actions CI pipeline and responsive UI with Framer Motion animations.",
       image: Horizon,
       link: "https://github.com/sahilxpatel/Horizon",
-      tech: ["Express", "Mongoose", "MongoDB", "Render", "Postman"],
+      modalKey: "horizonApp",
+      tech: [
+        "Next.js 14",
+        "TypeScript",
+        "PostgreSQL",
+        "Prisma",
+        "Stripe",
+        "JWT",
+        "Framer Motion",
+        "GitHub Actions",
+      ],
     },
     {
-      title: "StudyNotion , Ed-tech Platform",
+      title: "StudyNotion, Ed-tech Platform",
       description:
-        "StudyNotion is a fully functional ed-tech platform that enables users to create, consume, and rate educational content. The platform is built using the MERN stack, which includes ReactJS, NodeJS, MongoDB, and ExpressJS.",
+        "Full-stack MERN ed-tech platform with role-based dashboards for students and instructors, supporting course creation, consumption, ratings, and Razorpay-integrated cart checkout with Cloudinary for media management. Features secure authentication with OTP verification, JWT-based access control, Redux state management, and RESTful APIs handling course CRUD, enrollment, and progress tracking. Delivered a responsive React UI with lazy loading, Framer Motion animations, Chart.js instructor insights, drag-and-drop file uploader, video player, and real-time toast notifications.",
       image: studyNotionImg,
       modalKey: "studyNotionApp",
-      tech: ["Node.js", "JavaScript", "MongoDB", "Tailwind CSS"],
+      tech: [
+        "React.js",
+        "Node.js",
+        "MongoDB",
+        "Express.js",
+        "Redux",
+        "Razorpay",
+        "Cloudinary",
+        "JWT",
+        "Framer Motion",
+      ],
     }
   ];
 
   const modalData = {
+    horizonApp: {
+      codeUrl: "https://github.com/sahilxpatel/Horizon",
+      liveUrl: "https://horizon-two-pi.vercel.app/",
+    },
     studyNotionApp: {
       codeUrl: "https://github.com/sahilxpatel/StudyNotion---Ed-tech-Platform",
       liveUrl: "https://study-notion-ed-tech-platform-amber.vercel.app/",
@@ -280,7 +312,23 @@ const Projects = () => {
                 <h3 className="text-xl font-semibold text-light mb-2">
                   {project.title}
                 </h3>
-                <p className="text-lg text-gray-400 mb-4">{project.description}</p>
+                <p
+                  className={`text-lg text-gray-400 mb-4 ${
+                    expandedDescriptions[project.title]
+                      ? ""
+                      : "line-clamp-6"
+                  }`}
+                >
+                  {project.description}
+                </p>
+                {(project.title === "StudyNotion, Ed-tech Platform" || project.title === "Horizon") && (
+                  <button
+                    onClick={() => toggleDescription(project.title)}
+                    className="mb-4 text-sm text-primary hover:underline"
+                  >
+                    {expandedDescriptions[project.title] ? "Show Less" : "Show More"}
+                  </button>
+                )}
                 <div className="flex flex-wrap gap-2 mb-4">
                   {project.tech?.map((tool, i) => (
                     <span
